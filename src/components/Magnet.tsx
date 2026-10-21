@@ -41,6 +41,7 @@ export function Magnet({
   return (
     <div ref={ref} className={className}>
       <div
+        className="h-full"
         style={{
           transform: `translate3d(${pos.x}px, ${pos.y}px, 0)`,
           transition: active ? activeTransition : inactiveTransition,

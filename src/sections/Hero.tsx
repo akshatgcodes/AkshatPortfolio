@@ -7,6 +7,7 @@ import { MenuButton } from '../components/Nav'
 import { RollText } from '../components/RollText'
 import { Starfield } from '../components/Starfield'
 import { navLinks } from '../data/nav'
+import { highlights } from '../data/highlights'
 import { profile } from '../data/profile'
 import { useHeroSound } from '../lib/useHeroSound'
 
@@ -38,7 +39,7 @@ export function Hero({ onMenu }: { onMenu: () => void }) {
           as="h1"
           delay={0.15}
           y={40}
-          className="hero-heading mt-5 w-full text-center text-[21vw] font-black uppercase leading-[0.88] tracking-tight sm:text-[17vw] lg:-mt-2 lg:whitespace-nowrap lg:text-[13vw] lg:leading-none"
+          className="hero-heading mt-4 w-full text-center text-[min(19vw,9svh)] font-black uppercase leading-[0.88] tracking-tight sm:text-[min(15vw,9svh)] lg:-mt-2 lg:whitespace-nowrap lg:text-[min(13vw,24svh)] lg:leading-none"
         >
           <RollText text="Hi, i'm" />
           <br className="lg:hidden" />
@@ -49,10 +50,11 @@ export function Hero({ onMenu }: { onMenu: () => void }) {
 
       <SoundWaves sound={sound} />
 
-      {/* Positioning lives on a plain wrapper: FadeIn animates transform and would clobber the translate classes. */}
-      <div className="absolute left-1/2 top-[54%] z-10 w-[min(62vw,40svh)] -translate-x-1/2 -translate-y-1/2 lg:bottom-0 lg:top-auto lg:w-[min(460px,58svh)] lg:translate-y-0 xl:w-[min(520px,62svh)]">
-        <FadeIn delay={0.6} y={30}>
-          <Magnet padding={150} strength={5}>
+      {/* Below lg the photo is in the flow and takes whatever height is left between the name and
+          the pitch, so it can never sit on the text. From lg it stands at the bottom, centred. */}
+      <div className="relative z-10 flex min-h-0 flex-1 justify-center py-2 lg:absolute lg:bottom-0 lg:left-1/2 lg:w-[min(460px,58svh)] lg:flex-none lg:-translate-x-1/2 lg:py-0 xl:w-[min(520px,62svh)]">
+        <FadeIn delay={0.6} y={30} className="h-full">
+          <Magnet padding={150} strength={5} className="h-full">
             <img
               src={profile.photo}
               alt={profile.fullName}
@@ -60,7 +62,7 @@ export function Hero({ onMenu }: { onMenu: () => void }) {
               height={959}
               fetchPriority="high"
               draggable={false}
-              className="w-full select-none [mask-image:linear-gradient(to_bottom,black_80%,transparent)] lg:[mask-image:none]"
+              className="h-full w-auto select-none object-contain [mask-image:linear-gradient(to_bottom,black_80%,transparent)] lg:h-auto lg:w-full lg:[mask-image:none]"
             />
           </Magnet>
         </FadeIn>
@@ -73,25 +75,41 @@ export function Hero({ onMenu }: { onMenu: () => void }) {
         </FadeIn>
       </div>
 
-      <div className="relative z-20 mt-auto flex flex-col gap-5 px-6 pb-7 sm:pb-8 md:px-10 md:pb-10 lg:flex-row lg:items-end lg:justify-between">
-        <FadeIn delay={0.35} y={20} className="flex max-w-[min(100%,420px)] flex-col gap-2 lg:max-w-[250px] xl:max-w-[340px]">
+      {/* Who → what → why (proof) → what next, in that order. */}
+      <div className="relative z-20 flex flex-col gap-5 px-6 pb-6 sm:pb-8 md:px-10 md:pb-10 lg:mt-auto lg:flex-row lg:items-end lg:justify-between">
+        <FadeIn delay={0.35} y={20} className="flex max-w-[min(100%,460px)] flex-col gap-2.5 lg:max-w-[300px] xl:max-w-[400px]">
           <div className="flex items-center justify-between gap-4">
             <p className="flex items-center gap-2 text-xs font-medium uppercase tracking-[0.2em] text-mist/70 sm:text-sm">
               <span className="h-1.5 w-1.5 rounded-full bg-[#B600A8]" aria-hidden="true" />
-              {profile.role}
+              {profile.role} · {profile.location}
             </p>
             {/* Phones and tablets: the music rides along with the role line instead. */}
             <SoundControls sound={sound} className="-my-2 !bg-transparent !p-0 lg:hidden [&>div:first-child]:hidden" />
           </div>
-          <p className="font-normal leading-snug text-mist" style={{ fontSize: 'clamp(1.05rem, 1.6vw, 1.5rem)' }}>
-            {profile.tagline}
+          <p className="font-normal leading-snug text-mist" style={{ fontSize: 'clamp(1.05rem, 1.5vw, 1.35rem)' }}>
+            {profile.pitch}
           </p>
+          <ul className="mt-1 grid grid-cols-3 gap-x-3 border-t border-mist/15 pt-3">
+            {highlights.map((h) => (
+              <li key={h.value}>
+                <p className="text-sm font-medium leading-tight text-mist">{h.value}</p>
+                <p className="mt-1 text-[10px] uppercase leading-tight tracking-[0.12em] text-mist/50 sm:text-[11px]">{h.detail}</p>
+              </li>
+            ))}
+          </ul>
         </FadeIn>
-        <FadeIn delay={0.5} y={20} className="grid grid-cols-[1fr_auto] gap-3 sm:flex sm:items-center lg:flex-col lg:items-end xl:flex-row xl:items-center">
-          <PrimaryButton href="#projects">
-            View my work <ArrowDown className="h-4 w-4" />
-          </PrimaryButton>
-          <GhostButton href="#contact">Contact</GhostButton>
+        <FadeIn delay={0.5} y={20} className="flex flex-col gap-3 lg:items-end">
+          <p className="hidden max-w-[30ch] text-right text-sm leading-snug text-mist/60 xl:block">“{profile.tagline}”</p>
+          <div className="grid grid-cols-[1fr_auto] gap-3 sm:flex sm:items-center lg:flex-col lg:items-end xl:flex-row xl:items-center">
+            <PrimaryButton href="#projects">
+              View my work <ArrowDown className="h-4 w-4" />
+            </PrimaryButton>
+            <GhostButton href="#contact">Contact</GhostButton>
+          </div>
+          <p className="flex items-center gap-2 text-[11px] uppercase tracking-[0.15em] text-mist/60 sm:text-xs">
+            <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-[#28c840]" aria-hidden="true" />
+            {profile.availability}
+          </p>
         </FadeIn>
       </div>
     </section>

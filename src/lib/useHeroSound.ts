@@ -56,7 +56,7 @@ export function useHeroSound() {
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
       ctx.clearRect(0, 0, w, h)
 
-      const mid = h * (w < 1024 ? 0.54 : 0.6)
+      const mid = h * (w < 1024 ? 0.42 : 0.6)
       const maxH = h * (w < 1024 ? 0.2 : 0.3)
       const perSide = Math.floor(w / 2 / (BAR + GAP))
       const live = analyser.current
