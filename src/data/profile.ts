@@ -5,6 +5,9 @@ export const profile = {
   fullName: 'Akshat Gupta',
   role: 'Full-Stack Developer',
   tagline: 'I break things in localhost so they never break in production.',
+  // Above the fold: what Akshat does in one sentence, and what a visitor can reach out about.
+  pitch: 'I build full-stack web apps and practical tools: backends, APIs, databases and the interfaces on top of them.',
+  availability: 'Open to internships & full-time roles',
   location: 'Delhi, India',
   photo: '/akshat.webp',
   about:
