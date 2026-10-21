@@ -44,6 +44,20 @@ export function useHeroSound() {
     let visible = true
     let levels: number[] = []
     const bins = new Uint8Array(128)
+    // Bars must never run behind the hero copy. Anything marked data-wave-avoid sets a floor
+    // the bars can't cross; it's re-measured twice a second rather than every frame.
+    let floor = Infinity
+    let measuredAt = -1e9
+    const measure = (t: number) => {
+      if (t - measuredAt < 500) return
+      measuredAt = t
+      const top = el.getBoundingClientRect().top
+      const tops = [...(el.parentElement?.querySelectorAll('[data-wave-avoid]') ?? [])]
+        .map((n) => n.getBoundingClientRect())
+        .filter((r) => r.height > 0)
+        .map((r) => r.top - top)
+      floor = tops.length ? Math.min(...tops) - 20 : Infinity
+    }
 
     const draw = (t: number) => {
       const dpr = Math.min(window.devicePixelRatio, 2)
@@ -56,8 +70,11 @@ export function useHeroSound() {
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
       ctx.clearRect(0, 0, w, h)
 
-      const mid = h * (w < 1024 ? 0.42 : 0.6)
-      const maxH = h * (w < 1024 ? 0.2 : 0.3)
+      measure(t)
+      const maxH = h * (w < 1024 ? 0.16 : 0.22)
+      // Sit at chest height, but lift the line if the copy below would otherwise be crossed.
+      const mid = Math.min(h * (w < 1024 ? 0.42 : 0.55), floor - maxH * 0.5)
+      const room = Math.max(4, floor - mid)
       const perSide = Math.floor(w / 2 / (BAR + GAP))
       const live = analyser.current
       if (live) live.getByteFrequencyData(bins)
@@ -76,7 +93,7 @@ export function useHeroSound() {
             ? 0.12
             : 0.1 + 0.08 * Math.sin(t / 700 - i * 0.22) * Math.cos(t / 1300 + i * 0.07)
         levels[i] += (target - levels[i]) * 0.25
-        const bh = Math.max(3, levels[i] * maxH)
+        const bh = Math.min(room, Math.max(3, levels[i] * maxH))
         ctx.globalAlpha = 0.85 * (1 - d * 0.8)
         for (const side of [-1, 1]) {
           const x = w / 2 + side * (i * (BAR + GAP) + GAP / 2) - (side < 0 ? BAR : 0)

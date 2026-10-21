@@ -19,7 +19,7 @@ export function AnimatedText({ text, className, style }: { text: string; classNa
 }
 
 function Char({ children, progress, range }: { children: string; progress: MotionValue<number>; range: [number, number] }) {
-  const opacity = useTransform(progress, range, [0.2, 1])
+  const opacity = useTransform(progress, range, [0.35, 1])
   return (
     <span className="relative" aria-hidden="true">
       <span className="invisible">{children}</span>

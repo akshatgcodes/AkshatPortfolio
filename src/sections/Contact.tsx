@@ -27,9 +27,9 @@ export function Contact() {
   return (
     <section
       id="contact"
-      className="relative z-10 -mt-10 flex min-h-[90svh] flex-col rounded-t-[40px] bg-ink px-5 pt-20 sm:-mt-12 sm:rounded-t-[50px] sm:px-8 sm:pt-24 md:-mt-14 md:rounded-t-[60px] md:px-10 md:pt-32"
+      className="relative z-10 -mt-10 flex flex-col rounded-t-[40px] bg-ink px-5 pt-20 sm:-mt-12 sm:rounded-t-[50px] sm:px-8 sm:pt-24 md:-mt-14 md:rounded-t-[60px] md:px-10 md:pt-32"
     >
-      <div className="flex flex-1 flex-col items-center justify-center gap-10 text-center">
+      <div className="flex flex-col items-center justify-center gap-10 py-10 text-center">
         <FadeIn as="h2" y={40} className="hero-heading font-black uppercase leading-[0.9] tracking-tight">
           <span style={{ fontSize: 'clamp(3rem, 12vw, 160px)' }}>
             <RollText text="Let's talk" />
@@ -41,7 +41,7 @@ export function Contact() {
           </span>
         </FadeIn>
         <FadeIn delay={0.2} className="flex flex-col items-center gap-5">
-          <PrimaryButton href={`mailto:${socials.email}`}>
+          <PrimaryButton href={`mailto:${socials.email}`} className="!px-8 !py-5 !text-sm sm:!px-12 sm:!text-base md:!px-14 md:!py-6 md:!text-xl">
             <span className="inline-flex items-center gap-2">
               <Mail className="h-4 w-4" /> {socials.email}
             </span>

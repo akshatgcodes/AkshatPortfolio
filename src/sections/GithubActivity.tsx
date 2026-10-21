@@ -101,22 +101,24 @@ export function GithubActivity() {
         </FadeIn>
 
         <div ref={graph} className="overflow-x-auto pb-2" aria-label={data ? `${data.total} GitHub contributions in the last year` : undefined}>
-          <div className="flex w-max gap-[3px]">
-            {(data?.weeks ?? Array.from({ length: 53 }, () => Array(7).fill(null))).map((week, i) => (
-              <div key={i} className="flex flex-col gap-[3px]">
-                {Array.from({ length: 7 }, (_, d) => {
-                  const day = week[d] as Day | null
-                  return (
-                    <span
-                      key={d}
-                      title={day ? `${day.count} on ${day.date}` : undefined}
-                      className="h-[11px] w-[11px] rounded-[3px] md:h-[14px] md:w-[14px]"
-                      style={{ background: day ? LEVELS[day.level] : data ? 'transparent' : LEVELS[0] }}
-                    />
-                  )
-                })}
-              </div>
-            ))}
+          {/* Columns stretch to fill the card on desktop; on phones they keep a minimum size and scroll. */}
+          <div
+            className="grid min-w-[620px] grid-flow-col gap-[3px]"
+            style={{ gridTemplateRows: 'repeat(7, auto)', gridTemplateColumns: `repeat(${data?.weeks.length ?? 53}, minmax(0, 1fr))` }}
+          >
+            {(data?.weeks ?? Array.from({ length: 53 }, () => Array(7).fill(null))).flatMap((week, i) =>
+              Array.from({ length: 7 }, (_, d) => {
+                const day = week[d] as Day | null
+                return (
+                  <span
+                    key={`${i}-${d}`}
+                    title={day ? `${day.count} on ${day.date}` : undefined}
+                    className="aspect-square w-full rounded-[3px]"
+                    style={{ background: day ? LEVELS[day.level] : data ? 'transparent' : LEVELS[0] }}
+                  />
+                )
+              }),
+            )}
           </div>
         </div>
         <div className="mt-3 flex items-center justify-end gap-1.5 text-xs text-mist/50">

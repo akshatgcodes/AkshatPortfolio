@@ -16,7 +16,7 @@ function StackCard({ project, index, total, progress }: { project: Project; inde
   const scale = useTransform(progress, [index / total, 1], [1, targetScale])
 
   return (
-    <div className="sticky top-24 flex h-[85vh] items-start md:top-32">
+    <div className="sticky top-20 flex h-[70vh] items-start md:top-24">
       <motion.article
         style={{ scale, top: `${index * 28}px` }}
         className="relative mx-auto flex w-full max-w-6xl origin-top flex-col gap-5 rounded-[32px] border-2 border-mist bg-ink p-4 sm:gap-6 sm:rounded-[44px] sm:p-6 md:rounded-[56px] md:p-8"
@@ -62,19 +62,14 @@ function StackCard({ project, index, total, progress }: { project: Project; inde
           aria-label={`Open ${project.name} live`}
           className="grid grid-cols-[1fr_0.42fr] gap-3 sm:grid-cols-[1fr_0.36fr]"
         >
-          <div className="flex flex-col gap-3">
-            {[1, 2].map((n) => (
-              <img
-                key={n}
-                src={`/projects/${project.slug}-${n}.webp`}
-                alt={n === 1 ? `${project.name} landing page` : `${project.name} features section`}
-                loading="lazy"
-                decoding="async"
-                className="w-full rounded-[20px] object-cover object-top sm:rounded-[28px] md:rounded-[36px]"
-                style={{ height: 'clamp(90px, 13vw, 200px)' }}
-              />
-            ))}
-          </div>
+          <img
+            src={`/projects/${project.slug}-1.webp`}
+            alt={`${project.name} landing page`}
+            loading="lazy"
+            decoding="async"
+            className="w-full rounded-[20px] object-cover object-top sm:rounded-[28px] md:rounded-[36px]"
+            style={{ height: 'clamp(150px, 19vw, 280px)' }}
+          />
           <div className="relative">
             <img
               src={`/projects/${project.slug}-m.webp`}

@@ -31,7 +31,11 @@ export function Hero({ onMenu }: { onMenu: () => void }) {
           </a>
         ))}
         <span className="text-sm font-medium uppercase tracking-[0.15em] text-mist/70 sm:hidden">{profile.fullName}</span>
-        <MenuButton onClick={onMenu} className="sm:hidden" />
+        {/* Below lg the music lives up here, so the fold keeps room for the pitch and CTA. */}
+        <div className="flex items-center gap-3 sm:contents">
+          <SoundControls sound={sound} className="!bg-transparent !p-0 lg:hidden [&>div:first-child]:hidden" />
+          <MenuButton onClick={onMenu} className="sm:hidden" />
+        </div>
       </FadeIn>
 
       <div className="overflow-hidden">
@@ -69,7 +73,7 @@ export function Hero({ onMenu }: { onMenu: () => void }) {
       </div>
 
       {/* Desktop: the music sits on the wave line, away from the CTAs. */}
-      <div className="absolute right-6 top-[60%] z-20 hidden -translate-y-1/2 md:right-10 lg:block">
+      <div className="absolute right-6 top-[52%] z-20 hidden -translate-y-1/2 md:right-10 lg:block">
         <FadeIn delay={0.8} y={0}>
           <SoundControls sound={sound} />
         </FadeIn>
@@ -77,28 +81,24 @@ export function Hero({ onMenu }: { onMenu: () => void }) {
 
       {/* Who → what → why (proof) → what next, in that order. */}
       <div className="relative z-20 flex flex-col gap-5 px-6 pb-6 sm:pb-8 md:px-10 md:pb-10 lg:mt-auto lg:flex-row lg:items-end lg:justify-between">
-        <FadeIn delay={0.35} y={20} className="flex max-w-[min(100%,460px)] flex-col gap-2.5 lg:max-w-[300px] xl:max-w-[400px]">
-          <div className="flex items-center justify-between gap-4">
-            <p className="flex items-center gap-2 text-xs font-medium uppercase tracking-[0.2em] text-mist/70 sm:text-sm">
-              <span className="h-1.5 w-1.5 rounded-full bg-[#B600A8]" aria-hidden="true" />
-              {profile.role} · {profile.location}
-            </p>
-            {/* Phones and tablets: the music rides along with the role line instead. */}
-            <SoundControls sound={sound} className="-my-2 !bg-transparent !p-0 lg:hidden [&>div:first-child]:hidden" />
-          </div>
+        <FadeIn delay={0.35} y={20} data-wave-avoid className="flex max-w-[min(100%,460px)] flex-col gap-2.5 lg:max-w-[300px] xl:max-w-[400px]">
+          <p className="flex items-center gap-2 text-xs font-medium uppercase tracking-[0.2em] text-mist/75 sm:text-sm">
+            <span className="h-1.5 w-1.5 rounded-full bg-[#B600A8]" aria-hidden="true" />
+            {profile.role} · {profile.location}
+          </p>
           <p className="font-normal leading-snug text-mist" style={{ fontSize: 'clamp(1.05rem, 1.5vw, 1.35rem)' }}>
             {profile.pitch}
           </p>
           <ul className="mt-1 grid grid-cols-3 gap-x-3 border-t border-mist/15 pt-3">
             {highlights.map((h) => (
               <li key={h.value}>
-                <p className="text-sm font-medium leading-tight text-mist">{h.value}</p>
-                <p className="mt-1 text-[10px] uppercase leading-tight tracking-[0.12em] text-mist/50 sm:text-[11px]">{h.detail}</p>
+                <p className="text-[15px] font-medium leading-tight text-mist">{h.value}</p>
+                <p className="mt-1 text-[11px] uppercase leading-tight tracking-[0.12em] text-mist/65 sm:text-xs">{h.detail}</p>
               </li>
             ))}
           </ul>
         </FadeIn>
-        <FadeIn delay={0.5} y={20} className="flex flex-col gap-3 lg:items-end">
+        <FadeIn delay={0.5} y={20} data-wave-avoid className="flex flex-col gap-3 lg:items-end">
           <p className="hidden max-w-[30ch] text-right text-sm leading-snug text-mist/60 xl:block">“{profile.tagline}”</p>
           <div className="grid grid-cols-[1fr_auto] gap-3 sm:flex sm:items-center lg:flex-col lg:items-end xl:flex-row xl:items-center">
             <PrimaryButton href="#projects">

@@ -17,7 +17,7 @@ export function Experience() {
             delay={i * 0.1}
             className="flex gap-5 border-t py-8 sm:gap-8 sm:py-10 md:gap-12 md:py-12"
           >
-            <span className="font-black leading-[0.8]" style={{ fontSize: 'clamp(3rem, 10vw, 140px)' }}>
+            <span className="font-black leading-[0.8] text-ink/15" style={{ fontSize: 'clamp(2.5rem, 6vw, 88px)' }}>
               {String(i + 1).padStart(2, '0')}
             </span>
             <div className="flex min-w-0 flex-1 flex-col gap-2 pt-1 md:pt-3">

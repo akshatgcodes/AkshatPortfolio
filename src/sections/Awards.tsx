@@ -13,7 +13,7 @@ export function Awards() {
 
       <div className="mx-auto flex max-w-6xl flex-col gap-6">
         {achievements.map((a) => (
-          <FadeIn key={a.award} className="grid gap-8 rounded-[32px] border-2 border-ink p-5 sm:rounded-[44px] sm:p-8 lg:grid-cols-[1fr_1.1fr] lg:gap-10 md:rounded-[56px] md:p-10">
+          <FadeIn key={a.award} className="grid gap-8 rounded-[32px] border border-ink/15 bg-ink/[0.02] p-5 sm:rounded-[44px] sm:p-8 lg:grid-cols-[1fr_1.1fr] lg:gap-10 md:rounded-[56px] md:p-10">
             <div className="flex flex-col gap-5">
               <div className="flex items-center gap-3">
                 <span

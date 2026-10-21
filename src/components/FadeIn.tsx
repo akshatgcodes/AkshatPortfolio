@@ -9,6 +9,8 @@ type Props = {
   duration?: number
   x?: number
   y?: number
+  // data-* attributes pass straight through (e.g. data-wave-avoid in the hero).
+  [data: `data-${string}`]: string | boolean | undefined
 }
 
 const components = {
@@ -22,10 +24,11 @@ const components = {
   span: motion.span,
 }
 
-export function FadeIn({ children, as = 'div', className, delay = 0, duration = 0.7, x = 0, y = 30 }: Props) {
+export function FadeIn({ children, as = 'div', className, delay = 0, duration = 0.7, x = 0, y = 30, ...data }: Props) {
   const Component = components[as]
   return (
     <Component
+      {...data}
       className={className}
       initial={{ opacity: 0, x, y }}
       whileInView={{ opacity: 1, x: 0, y: 0 }}
