@@ -26,10 +26,12 @@ export function PrimaryButton({ href, children, className = '' }: { href: string
   )
 }
 
-export function SolidButton({ href, children, dark = false }: { href: string; children: ReactNode; dark?: boolean }) {
+export function SolidButton({ href, children, dark = false, download }: { href: string; children: ReactNode; dark?: boolean; download?: string }) {
   const tone = dark ? 'bg-ink text-white hover:bg-ink/85' : 'bg-mist text-ink hover:bg-white'
+  // `download` saves the file under that name instead of opening it in a new tab.
+  const target = download ? { download } : external(href)
   return (
-    <a href={href} {...external(href)} className={`${base} px-6 py-2.5 text-xs transition-colors duration-200 sm:px-7 sm:text-sm ${tone}`}>
+    <a href={href} {...target} className={`${base} px-6 py-2.5 text-xs transition-colors duration-200 sm:px-7 sm:text-sm ${tone}`}>
       {rollStrings(children)}
     </a>
   )

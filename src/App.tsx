@@ -8,10 +8,10 @@ import { About } from './sections/About'
 import { Awards } from './sections/Awards'
 import { Contact } from './sections/Contact'
 import { Experience } from './sections/Experience'
-import { GithubActivity } from './sections/GithubActivity'
 import { Hero } from './sections/Hero'
 import { Marquee } from './sections/Marquee'
 import { Projects } from './sections/Projects'
+import { Resume } from './sections/Resume'
 import { Skills } from './sections/Skills'
 
 const INTRO_KEY = 'intro-seen'
@@ -52,9 +52,9 @@ export default function App() {
         <Hero key={intro ? 'behind-intro' : 'live'} onMenu={openMenu} />
         <Marquee />
         <About />
-        {/* Proof first: work and activity, then the CV-style sections. */}
+        {/* Proof first: work and the resume, then the CV-style sections. */}
         <Projects />
-        <GithubActivity />
+        <Resume />
         <Experience />
         <Skills />
         <Awards />

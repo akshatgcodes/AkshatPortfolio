@@ -31,7 +31,7 @@ Each project needs three screenshots in `public/projects/`: `<slug>-1.webp` and 
 - `src/components/Loader.tsx`: intro animation, shown once per browser session.
 - `src/components/Nav.tsx`: floating nav after the hero, full-screen menu on mobile.
 - `src/components/Cursor.tsx`: custom cursor on mouse devices only; add `data-cursor="view"` to anything that should show "VIEW".
-- `src/sections/GithubActivity.tsx`: live contributions graph and recently pushed repos, fetched in the browser; hides itself if GitHub or the contributions proxy is down.
+- `src/sections/Resume.tsx`: one-page resume with a preview and download. The PDF and its preview live in `public/resume/`; the facts beside it are in `src/data/profile.ts` (`resume`).
 
 ## Deploy
 

@@ -29,6 +29,20 @@ export const socials = {
   website: 'https://akshatgcodes.in',
 }
 
+// The resume section. Replace the PDF in /public/resume and regenerate the preview when it changes.
+export const resume = {
+  file: '/resume/Akshat-Gupta-Resume.pdf',
+  downloadName: 'Akshat-Gupta-Resume.pdf',
+  preview: '/resume/resume-preview.webp',
+  updated: 'Nov 2026',
+  highlights: [
+    { value: 'B.Tech CSE · 8.87 CGPA', detail: 'SRMIST, class of 2027' },
+    { value: '3 internships', detail: 'iOS & AI · web · data' },
+    { value: '20+ projects', detail: 'live, tested, open source' },
+    { value: 'Best Emerging Innovator', detail: "Aarush '26 hackathon" },
+  ],
+}
+
 // Songs behind the hero soundwaves, played in order and looped. `itunesId` is the Apple Music
 // track id; its free 30-second preview is what actually plays.
 export const playlist = [
